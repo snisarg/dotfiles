@@ -1,7 +1,7 @@
 {  
   // │ Key Index (already repurposed in this rule set)      │
   // ├──────────────────────────────────────────────────────┤
-  // │ Layer keys : Tab, quote (')                          │
+  // │ Layer key  : Tab                                     │
   // │ App hotkeys: t i k f g l o c b n                    │
   // │ Window mgmt : w a s d                                │
   // └──────────────────────────────────────────────────────┘
@@ -38,114 +38,102 @@
           ]
         },
 
-        // ───────────────────────────────────────
-        // 2 ▸ Alternate layer key: quote ( ' )
-        //    Works the same way as Tab
-        // ───────────────────────────────────────
-        //{
-        //  "type": "basic",
-        //  "from": { "key_code": "quote", "modifiers": { "optional": ["any"] } },
-        //  "to":             [ { "set_variable": { "name": "hyper_layer", "value": 1 } } ],
-        //  "to_after_key_up":[ { "set_variable": { "name": "hyper_layer", "value": 0 } } ],
-        //  "to_if_alone":    [ { "key_code": "quote" } ]
-        //},
-        
         { // Hyper-A ➜ left tab move
           "type": "basic",
           "from": { "key_code": "a", "modifiers": { "optional": ["any"] } },
           "conditions": [ { "type": "variable_if", "name": "hyper_layer", "value": 1 } ],
-          "to": [ { "key_code": "left_arrow", "modifiers": ["left_command", "left_option"], "halt": true } ]
+          "to": [ { "key_code": "left_arrow", "modifiers": ["left_command", "left_option"] } ]
         },
 
         { // Hyper-B ➜ Safari
           "type": "basic",
           "from": { "key_code": "b", "modifiers": { "optional": ["any"] } },
           "conditions": [ { "type": "variable_if", "name": "hyper_layer", "value": 1 } ],
-          "to": [ { "shell_command": "open -a 'Safari'", "halt": true } ]
+          "to": [ { "shell_command": "open -a 'Safari'" } ]
         },
 
         { // Hyper-C ➜ Calendar
           "type": "basic",
           "from": { "key_code": "c", "modifiers": { "optional": ["any"] } },
           "conditions": [ { "type": "variable_if", "name": "hyper_layer", "value": 1 } ],
-          "to": [ { "shell_command": "open -a 'Calendar'", "halt": true } ]
+          "to": [ { "shell_command": "open -a 'Calendar'" } ]
         },
 
         { // Hyper-D ➜ Right tab move
           "type": "basic",
           "from": { "key_code": "d", "modifiers": { "optional": ["any"] } },
           "conditions": [ { "type": "variable_if", "name": "hyper_layer", "value": 1 } ],
-          "to": [ { "key_code": "right_arrow", "modifiers": ["left_command", "left_option"], "halt": true } ]
+          "to": [ { "key_code": "right_arrow", "modifiers": ["left_command", "left_option"] } ]
         },
 
         { // Hyper-F ➜ Sheets (Food & Health)
           "type": "basic",
           "from": { "key_code": "f", "modifiers": { "optional": ["any"] } },
           "conditions": [ { "type": "variable_if", "name": "hyper_layer", "value": 1 } ],
-          "to": [ { "shell_command": "open '/Users/snisarg/Applications/Food & Health - Google Sheets.app' || open '/Users/snisarg/Applications/Chrome Apps.localized/Sheets.app'", "halt": true } ]
+          "to": [ { "shell_command": "open '/Users/snisarg/Applications/Food & Health - Google Sheets.app' || open '/Users/snisarg/Applications/Chrome Apps.localized/Sheets.app'" } ]
         },
 
         { // Hyper-G ➜ ChatGPT
           "type": "basic",
           "from": { "key_code": "g", "modifiers": { "optional": ["any"] } },
           "conditions": [ { "type": "variable_if", "name": "hyper_layer", "value": 1 } ],
-          "to": [ { "shell_command": "open -a 'ChatGPT'", "halt": true } ]
+          "to": [ { "shell_command": "open -a 'ChatGPT'" } ]
         },
 
         { // Hyper-I ➜ iTerm
           "type": "basic",
           "from": { "key_code": "i", "modifiers": { "optional": ["any"] } },
           "conditions": [ { "type": "variable_if", "name": "hyper_layer", "value": 1 } ],
-          "to": [ { "shell_command": "open -a 'iTerm'", "halt": true } ]
+          "to": [ { "shell_command": "open -a 'iTerm'" } ]
         },
 
         { // Hyper-K ➜ Google Keep
           "type": "basic",
           "from": { "key_code": "k", "modifiers": { "optional": ["any"] } },
           "conditions": [ { "type": "variable_if", "name": "hyper_layer", "value": 1 } ],
-          "to": [ { "shell_command": "open '/Users/snisarg/Applications/Chrome Apps.localized/Keep.app'", "halt": true } ]
+          "to": [ { "shell_command": "open '/Users/snisarg/Applications/Chrome Apps.localized/Keep.app'" } ]
         },
 
         { // Hyper-L ➜ Obsidian (bots vault)
           "type": "basic",
           "from": { "key_code": "l", "modifiers": { "optional": ["any"] } },
           "conditions": [ { "type": "variable_if", "name": "hyper_layer", "value": 1 } ],
-          "to": [ { "shell_command": "open 'obsidian://open?vault=bots'", "halt": true } ]
+          "to": [ { "shell_command": "open 'obsidian://open?vault=bots'" } ]
         },
 
         { // Hyper-N ➜ Notion
           "type": "basic",
           "from": { "key_code": "n", "modifiers": { "optional": ["any"] } },
           "conditions": [ { "type": "variable_if", "name": "hyper_layer", "value": 1 } ],
-          "to": [ { "shell_command": "open -a 'Notion'", "halt": true } ]
+          "to": [ { "shell_command": "open -a 'Notion'" } ]
         },
 
         { // Hyper-O ➜ Obsidian (work vault)
           "type": "basic",
           "from": { "key_code": "o", "modifiers": { "optional": ["any"] } },
           "conditions": [ { "type": "variable_if", "name": "hyper_layer", "value": 1 } ],
-          "to": [ { "shell_command": "open 'obsidian://open?vault=work'", "halt": true } ]
+          "to": [ { "shell_command": "open 'obsidian://open?vault=work'" } ]
         },
 
         { // Hyper-S ➜ Down tab move
           "type": "basic",
           "from": { "key_code": "s", "modifiers": { "optional": ["any"] } },
           "conditions": [ { "type": "variable_if", "name": "hyper_layer", "value": 1 } ],
-          "to": [ { "key_code": "down_arrow", "modifiers": ["left_command", "left_option"], "halt": true } ]
+          "to": [ { "key_code": "down_arrow", "modifiers": ["left_command", "left_option"] } ]
         },
 
         { // Hyper-T ➜ Toggl Track
           "type": "basic",
           "from": { "key_code": "t", "modifiers": { "optional": ["any"] } },
           "conditions": [ { "type": "variable_if", "name": "hyper_layer", "value": 1 } ],
-          "to": [ { "shell_command": "open -a 'Toggl Track'", "halt": true } ]
+          "to": [ { "shell_command": "open -a 'Toggl Track'" } ]
         },
 
         { // Hyper-W ➜ Up tab move
           "type": "basic",
           "from": { "key_code": "w", "modifiers": { "optional": ["any"] } },
           "conditions": [ { "type": "variable_if", "name": "hyper_layer", "value": 1 } ],
-          "to": [ { "key_code": "up_arrow", "modifiers": ["left_command", "left_option"], "halt": true } ]
+          "to": [ { "key_code": "up_arrow", "modifiers": ["left_command", "left_option"] } ]
         }
 
       ] /* manipulators */

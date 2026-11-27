@@ -14,7 +14,7 @@
       "description": "Hold Spacebar = mouse layer. ESDF=cursor, I=scroll↑, K=scroll↓, U=scroll←, O=scroll→, J=left-click, L=right-click. Tap alone = Space.",
       "manipulators": [
 
-        // Spacebar: tap = space, hold ≥ 500ms = mouse layer
+        // Spacebar sets the layer on press. Another key within 350ms cancels it and emits a space.
         {
           "type": "basic",
           "from": { "key_code": "spacebar", "modifiers": { "optional": ["any"] } },
