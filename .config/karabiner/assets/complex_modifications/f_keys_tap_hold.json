@@ -22,70 +22,70 @@
 
         // 1  → F1
         { "type": "basic", "from": { "key_code": "1", "modifiers": { "optional": ["any"] } },
-          "to_delayed_action": { "to_if_canceled": [{ "key_code": "1" }] },
+          "to_delayed_action": { "to_if_canceled": [{ "key_code": "1", "halt": true }] },
           "to_if_alone": [ { "key_code": "1", "halt": true } ],
           "to_if_held_down": [ { "key_code": "f1", "modifiers": ["fn"], "halt": true } ]
         },
 
         // 2  → F2
         { "type": "basic", "from": { "key_code": "2", "modifiers": { "optional": ["any"] } },
-          "to_delayed_action": { "to_if_canceled": [{ "key_code": "2" }] },
+          "to_delayed_action": { "to_if_canceled": [{ "key_code": "2", "halt": true }] },
           "to_if_alone": [ { "key_code": "2", "halt": true } ],
           "to_if_held_down": [ { "key_code": "f2", "modifiers": ["fn"], "halt": true } ]
         },
 
         // 3  → F3
         { "type": "basic", "from": { "key_code": "3", "modifiers": { "optional": ["any"] } },
-          "to_delayed_action": { "to_if_canceled": [{ "key_code": "3" }] },
+          "to_delayed_action": { "to_if_canceled": [{ "key_code": "3", "halt": true }] },
           "to_if_alone": [ { "key_code": "3", "halt": true } ],
           "to_if_held_down": [ { "key_code": "f3", "modifiers": ["fn"], "halt": true } ]
         },
 
         // 4  → F4
         { "type": "basic", "from": { "key_code": "4", "modifiers": { "optional": ["any"] } },
-          "to_delayed_action": { "to_if_canceled": [{ "key_code": "4" }] },
+          "to_delayed_action": { "to_if_canceled": [{ "key_code": "4", "halt": true }] },
           "to_if_alone": [ { "key_code": "4", "halt": true } ],
           "to_if_held_down": [ { "key_code": "f4", "modifiers": ["fn"], "halt": true } ]
         },
 
         // 5  → F5
         { "type": "basic", "from": { "key_code": "5", "modifiers": { "optional": ["any"] } },
-          "to_delayed_action": { "to_if_canceled": [{ "key_code": "5" }] },
+          "to_delayed_action": { "to_if_canceled": [{ "key_code": "5", "halt": true }] },
           "to_if_alone": [ { "key_code": "5", "halt": true } ],
           "to_if_held_down": [ { "key_code": "f5", "modifiers": ["fn"], "halt": true } ]
         },
 
         // 6  → F6
         { "type": "basic", "from": { "key_code": "6", "modifiers": { "optional": ["any"] } },
-          "to_delayed_action": { "to_if_canceled": [{ "key_code": "6" }] },
+          "to_delayed_action": { "to_if_canceled": [{ "key_code": "6", "halt": true }] },
           "to_if_alone": [ { "key_code": "6", "halt": true } ],
           "to_if_held_down": [ { "key_code": "f6", "modifiers": ["fn"], "halt": true } ]
         },
 
         // 7  → F7
         { "type": "basic", "from": { "key_code": "7", "modifiers": { "optional": ["any"] } },
-          "to_delayed_action": { "to_if_canceled": [{ "key_code": "7" }] },
+          "to_delayed_action": { "to_if_canceled": [{ "key_code": "7", "halt": true }] },
           "to_if_alone": [ { "key_code": "7", "halt": true } ],
           "to_if_held_down": [ { "key_code": "f7", "modifiers": ["fn"], "halt": true } ]
         },
 
         // 8  → F8
         { "type": "basic", "from": { "key_code": "8", "modifiers": { "optional": ["any"] } },
-          "to_delayed_action": { "to_if_canceled": [{ "key_code": "8" }] },
+          "to_delayed_action": { "to_if_canceled": [{ "key_code": "8", "halt": true }] },
           "to_if_alone": [ { "key_code": "8", "halt": true } ],
           "to_if_held_down": [ { "key_code": "f8", "modifiers": ["fn"], "halt": true } ]
         },
 
         // 9  → F9
         { "type": "basic", "from": { "key_code": "9", "modifiers": { "optional": ["any"] } },
-          "to_delayed_action": { "to_if_canceled": [{ "key_code": "9" }] },
+          "to_delayed_action": { "to_if_canceled": [{ "key_code": "9", "halt": true }] },
           "to_if_alone": [ { "key_code": "9", "halt": true } ],
           "to_if_held_down": [ { "key_code": "f9", "modifiers": ["fn"], "halt": true } ]
         },
 
         // 0  → F10
         { "type": "basic", "from": { "key_code": "0", "modifiers": { "optional": ["any"] } },
-          "to_delayed_action": { "to_if_canceled": [{ "key_code": "0" }] },
+          "to_delayed_action": { "to_if_canceled": [{ "key_code": "0", "halt": true }] },
           "to_if_alone": [ { "key_code": "0", "halt": true } ],
           "to_if_held_down": [ { "key_code": "f10", "modifiers": ["fn"], "halt": true } ]
         },
@@ -93,14 +93,14 @@
         // -  → F11  (2400ms hold — key registers late on this keyboard)
         { "type": "basic", "from": { "key_code": "hyphen", "modifiers": { "optional": ["any"] } },
           "parameters": { "basic.to_if_held_down_threshold_milliseconds": 2400 },
-          "to_delayed_action": { "to_if_canceled": [{ "key_code": "hyphen" }] },
+          "to_delayed_action": { "to_if_canceled": [{ "key_code": "hyphen", "halt": true }] },
           "to_if_alone": [ { "key_code": "hyphen", "halt": true } ],
           "to_if_held_down": [ { "key_code": "f11", "modifiers": ["fn"], "halt": true } ]
         },
 
         // `  → F12
         { "type": "basic", "from": { "key_code": "grave_accent_and_tilde", "modifiers": { "optional": ["any"] } },
-          "to_delayed_action": { "to_if_canceled": [{ "key_code": "grave_accent_and_tilde" }] },
+          "to_delayed_action": { "to_if_canceled": [{ "key_code": "grave_accent_and_tilde", "halt": true }] },
           "to_if_alone": [ { "key_code": "grave_accent_and_tilde", "halt": true } ],
           "to_if_held_down": [ { "key_code": "f12", "modifiers": ["fn"], "halt": true } ]
         }
