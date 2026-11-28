@@ -1414,31 +1414,20 @@
                         ]
                     },
                     {
-                        "description": "Tap ≤300ms for digit, hold ≥1200ms for Fn + F-key. 1=F1, 2=F2...0=F10, -=F11, `=F12.",
+                        "description": "Tap for the original key; hold for Fn + F-key. Digits and backtick use the profile hold threshold; hyphen uses 2400ms. 1=F1, 2=F2...0=F10, -=F11, `=F12.",
                         "manipulators": [
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^"
-                                        ],
-                                        "type": "frontmost_application_if"
-                                    }
-                                ],
-                                "parameters": {
-                                    "basic.to_if_alone_timeout_milliseconds": 300,
-                                    "basic.to_if_held_down_threshold_milliseconds": 1200
-                                },
-                                "type": "basic"
-                            },
                             {
                                 "from": {
                                     "key_code": "1",
                                     "modifiers": { "optional": ["any"] }
                                 },
                                 "to_delayed_action": {
-                                    "to_if_canceled": [{ "key_code": "1" }],
-                                    "to_if_invoked": [{ "key_code": "vk_none" }]
+                                    "to_if_canceled": [
+                                        {
+                                            "halt": true,
+                                            "key_code": "1"
+                                        }
+                                    ]
                                 },
                                 "to_if_alone": [
                                     {
@@ -1461,8 +1450,12 @@
                                     "modifiers": { "optional": ["any"] }
                                 },
                                 "to_delayed_action": {
-                                    "to_if_canceled": [{ "key_code": "2" }],
-                                    "to_if_invoked": [{ "key_code": "vk_none" }]
+                                    "to_if_canceled": [
+                                        {
+                                            "halt": true,
+                                            "key_code": "2"
+                                        }
+                                    ]
                                 },
                                 "to_if_alone": [
                                     {
@@ -1485,8 +1478,12 @@
                                     "modifiers": { "optional": ["any"] }
                                 },
                                 "to_delayed_action": {
-                                    "to_if_canceled": [{ "key_code": "3" }],
-                                    "to_if_invoked": [{ "key_code": "vk_none" }]
+                                    "to_if_canceled": [
+                                        {
+                                            "halt": true,
+                                            "key_code": "3"
+                                        }
+                                    ]
                                 },
                                 "to_if_alone": [
                                     {
@@ -1509,8 +1506,12 @@
                                     "modifiers": { "optional": ["any"] }
                                 },
                                 "to_delayed_action": {
-                                    "to_if_canceled": [{ "key_code": "4" }],
-                                    "to_if_invoked": [{ "key_code": "vk_none" }]
+                                    "to_if_canceled": [
+                                        {
+                                            "halt": true,
+                                            "key_code": "4"
+                                        }
+                                    ]
                                 },
                                 "to_if_alone": [
                                     {
@@ -1533,8 +1534,12 @@
                                     "modifiers": { "optional": ["any"] }
                                 },
                                 "to_delayed_action": {
-                                    "to_if_canceled": [{ "key_code": "5" }],
-                                    "to_if_invoked": [{ "key_code": "vk_none" }]
+                                    "to_if_canceled": [
+                                        {
+                                            "halt": true,
+                                            "key_code": "5"
+                                        }
+                                    ]
                                 },
                                 "to_if_alone": [
                                     {
@@ -1557,8 +1562,12 @@
                                     "modifiers": { "optional": ["any"] }
                                 },
                                 "to_delayed_action": {
-                                    "to_if_canceled": [{ "key_code": "6" }],
-                                    "to_if_invoked": [{ "key_code": "vk_none" }]
+                                    "to_if_canceled": [
+                                        {
+                                            "halt": true,
+                                            "key_code": "6"
+                                        }
+                                    ]
                                 },
                                 "to_if_alone": [
                                     {
@@ -1581,8 +1590,12 @@
                                     "modifiers": { "optional": ["any"] }
                                 },
                                 "to_delayed_action": {
-                                    "to_if_canceled": [{ "key_code": "7" }],
-                                    "to_if_invoked": [{ "key_code": "vk_none" }]
+                                    "to_if_canceled": [
+                                        {
+                                            "halt": true,
+                                            "key_code": "7"
+                                        }
+                                    ]
                                 },
                                 "to_if_alone": [
                                     {
@@ -1605,8 +1618,12 @@
                                     "modifiers": { "optional": ["any"] }
                                 },
                                 "to_delayed_action": {
-                                    "to_if_canceled": [{ "key_code": "8" }],
-                                    "to_if_invoked": [{ "key_code": "vk_none" }]
+                                    "to_if_canceled": [
+                                        {
+                                            "halt": true,
+                                            "key_code": "8"
+                                        }
+                                    ]
                                 },
                                 "to_if_alone": [
                                     {
@@ -1629,8 +1646,12 @@
                                     "modifiers": { "optional": ["any"] }
                                 },
                                 "to_delayed_action": {
-                                    "to_if_canceled": [{ "key_code": "9" }],
-                                    "to_if_invoked": [{ "key_code": "vk_none" }]
+                                    "to_if_canceled": [
+                                        {
+                                            "halt": true,
+                                            "key_code": "9"
+                                        }
+                                    ]
                                 },
                                 "to_if_alone": [
                                     {
@@ -1653,8 +1674,12 @@
                                     "modifiers": { "optional": ["any"] }
                                 },
                                 "to_delayed_action": {
-                                    "to_if_canceled": [{ "key_code": "0" }],
-                                    "to_if_invoked": [{ "key_code": "vk_none" }]
+                                    "to_if_canceled": [
+                                        {
+                                            "halt": true,
+                                            "key_code": "0"
+                                        }
+                                    ]
                                 },
                                 "to_if_alone": [
                                     {
@@ -1678,8 +1703,12 @@
                                 },
                                 "parameters": { "basic.to_if_held_down_threshold_milliseconds": 2400 },
                                 "to_delayed_action": {
-                                    "to_if_canceled": [{ "key_code": "hyphen" }],
-                                    "to_if_invoked": [{ "key_code": "vk_none" }]
+                                    "to_if_canceled": [
+                                        {
+                                            "halt": true,
+                                            "key_code": "hyphen"
+                                        }
+                                    ]
                                 },
                                 "to_if_alone": [
                                     {
@@ -1702,8 +1731,12 @@
                                     "modifiers": { "optional": ["any"] }
                                 },
                                 "to_delayed_action": {
-                                    "to_if_canceled": [{ "key_code": "grave_accent_and_tilde" }],
-                                    "to_if_invoked": [{ "key_code": "vk_none" }]
+                                    "to_if_canceled": [
+                                        {
+                                            "halt": true,
+                                            "key_code": "grave_accent_and_tilde"
+                                        }
+                                    ]
                                 },
                                 "to_if_alone": [
                                     {
