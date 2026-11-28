@@ -178,3 +178,13 @@ if "$routing_ready"; then
 else
     echo "yabai: one or more configured Spaces could not be found; routing skipped" >&2
 fi
+
+# JankyBorders draws the focus border around windows. Independent of Space
+# routing. If borders is already running, this just updates its settings, so
+# reloading the config does not start a second copy.
+if command -v borders >/dev/null 2>&1; then
+    borders style=round width=6.0 hidpi=on \
+        active_color=0xffe1e3e4 inactive_color=0xff494d64 >/dev/null 2>&1 &
+else
+    echo "yabai: borders not installed; run: brew install FelixKratz/formulae/borders" >&2
+fi

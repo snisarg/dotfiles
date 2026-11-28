@@ -8,6 +8,20 @@ named windows to their assigned macOS Spaces without enabling automatic
 tiling. The shared routing rules and per-laptop Space mappings live in
 `.yabairc`.
 
+### Window borders (JankyBorders)
+
+`.yabairc` also launches [JankyBorders](https://github.com/FelixKratz/JankyBorders)
+to outline the focused window. Install it with:
+
+```sh
+brew install FelixKratz/formulae/borders
+```
+
+Colours and width are the `borders` arguments at the end of `.yabairc`
+(`0xAARRGGBB`). Running `borders` again while it is running only updates the
+live settings, so reloading the config never starts a duplicate. No extra
+permissions or scripting addition are needed.
+
 ### Remembering window geometry across displays
 
 The helper under `.config/yabai/scripts/` uses the same defaults for **all
