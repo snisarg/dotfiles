@@ -11,7 +11,7 @@
   "rules": [
     {
       // One rule file so it appears as a single toggle in the GUI
-      "description": "Hold Tab for Hyper layer. Launch apps: T=Toggl, I=iTerm, K=Keep, F=Sheets, G=ChatGPT, O=Obsidian(work), L=Obsidian(bots), C=Calendar, B=Safari, N=Notion. Navigate: W=↑, A=←, S=↓, D=→ (tab movement).",
+      "description": "Tab Layer: hold Tab for Hyper layer. Launch apps: T=Toggl, I=iTerm, K=Keep, F=Sheets, G=ChatGPT, O=Obsidian(work), L=Obsidian(bots), C=Calendar, B=Safari, N=Notion. Navigate: W=↑, A=←, S=↓, D=→ (tab movement).",
 
       "manipulators": [
 

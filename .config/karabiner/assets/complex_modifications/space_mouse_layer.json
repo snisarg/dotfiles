@@ -11,7 +11,7 @@
   "title": "Space Mouse Layer",
   "rules": [
     {
-      "description": "Hold Spacebar = mouse layer. ESDF=cursor, I=scroll↑, K=scroll↓, U=scroll←, O=scroll→, J=left-click, L=right-click. Tap alone = Space.",
+      "description": "Space Mouse Layer: hold Spacebar = mouse layer. ESDF=cursor, I=scroll↑, K=scroll↓, U=scroll←, O=scroll→, J=left-click, L=right-click. Tap alone = Space.",
       "manipulators": [
 
         // Spacebar sets the layer on press. Another key within 350ms cancels it and emits a space.

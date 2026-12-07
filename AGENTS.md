@@ -12,8 +12,18 @@ For any configuration managed by `sync_in.sh` and `sync_out.sh`:
 
 Config lives in two places:
 
-- `.config/karabiner/assets/complex_modifications/*.json` — source-of-truth rule definitions, one file per logical rule set (e.g. `home_row_mods.json`, `chars_tap_hold.json`, `f_keys_tap_hold.json`, `caps_lock_pressed.json`). These are importable templates for the Karabiner-Elements GUI and tolerate `//` and `/* */` comments.
+- `.config/karabiner/assets/complex_modifications/*.json` — source-of-truth rule definitions, one file per logical rule set (`caps_layer.json`, `tab_layer.json`, `space_mouse_layer.json`, `home_row_mods.json`, `char_tap_hold.json`, `number_row_f_keys.json`). These are importable templates for the Karabiner-Elements GUI and tolerate `//` and `/* */` comments.
 - `.config/karabiner/karabiner.json` — the actual active profile that Karabiner-Elements reads and runs. **Never hand-edit this file.** The running app owns it and can rewrite/reload it at any time, so manual edits can be silently clobbered (this is almost certainly what caused `karabiner.json` to revert mid-session in the past — the app overwrote a hand-edited version it didn't know about). The only supported way to get a rule into this file is importing it through the Karabiner-Elements UI.
+
+### Naming convention
+
+Each rule set has one short canonical name (e.g. `Caps Layer`), used in all three places Karabiner exposes:
+
+- **Filename**: snake_case slug of the name → `caps_layer.json`.
+- **`title`**: exactly the name → `"Caps Layer"`. This is the group heading in the import screen. Keep it short; no key lists.
+- **`description`**: prefixed with the name → `"Caps Layer: tap Caps=Esc, hold=layer. …"`. The enabled-rules list in the app shows *only* the description, so the prefix is what links an active rule back to its file.
+
+Keep one rule per file so each rule set is a single toggle. Changing a `description` makes Karabiner treat it as a new rule: re-import it and remove the old entry in the UI.
 
 ### Process for making a change
 
@@ -21,6 +31,7 @@ Config lives in two places:
 2. Edit **only** the relevant asset file(s) under `assets/complex_modifications/`. Do not touch `karabiner.json`.
 3. Validate the asset file's JSON (strip comments first since it isn't strict JSON):
    `python3 -c "import json, re; s=open(path).read(); s=re.sub(r'/\*.*?\*/','',s,flags=re.S); s=re.sub(r'^\s*//.*$','',s,flags=re.M); json.loads(s)"`
+   This only strips full-line `//` comments. Files with trailing comments (e.g. `{ // Hyper-A …` in `tab_layer.json`) will fail it even though Karabiner accepts them — strip trailing `//` comments outside strings before concluding the JSON is broken.
 4. Sanity-check the diff (`git diff --stat`) to confirm only the intended change landed.
 5. Run `./sync_out.sh karabiner` — this `rsync`s the `assets/` dir (and the repo's current `karabiner.json`) into `~/.config/karabiner/`, so the updated asset file is available to import.
 6. **Ask the user to manually import the changed rule via the Karabiner-Elements UI** (Preferences → Complex Modifications → Add rule → pick it from the updated asset file). This is what formally regenerates `karabiner.json` with the new rule, written by the app itself.
