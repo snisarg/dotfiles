@@ -142,9 +142,9 @@ if "$routing_ready"; then
     yabai -m rule --add label=route-opal \
         app='^Opal$' space=mail
     yabai -m rule --add label=route-planning \
-        app='^(Calendar|Sheets|Google Keep|Toggl Track)$' space=planning
+        app='^(Calendar|Sheets|Google Keep|Toggl Track|Linear)$' space=planning
     yabai -m rule --add label=route-personal-comms \
-        app='^.*WhatsApp$' space=personal-comms
+        app='^(.*WhatsApp|Telegram( Lite)?)$' space=personal-comms
     yabai -m rule --add label=route-screen-sharing \
         app='^Screen Sharing$' space=personal-comms
 
@@ -184,7 +184,20 @@ fi
 # reloading the config does not start a second copy.
 if command -v borders >/dev/null 2>&1; then
     borders style=round width=6.0 hidpi=on \
-        active_color=0xffe1e3e4 inactive_color=0xff494d64 >/dev/null 2>&1 &
+        active_color=0xffe1e3e4 inactive_color=0x00000000 >/dev/null 2>&1 &
+
+    # Border overlays can linger at full size while Mission Control scales
+    # windows. Hide both colors there, then restore the desktop appearance.
+    # Use an absolute path because signal actions don't inherit this shell's PATH.
+    borders_bin="$(command -v borders)"
+    yabai -m signal --remove borders-mission-control-enter 2>/dev/null || true
+    yabai -m signal --remove borders-mission-control-exit 2>/dev/null || true
+    yabai -m signal --add label=borders-mission-control-enter \
+        event=mission_control_enter \
+        action="'$borders_bin' active_color=0x00000000 inactive_color=0x00000000"
+    yabai -m signal --add label=borders-mission-control-exit \
+        event=mission_control_exit \
+        action="'$borders_bin' active_color=0xffe1e3e4 inactive_color=0x00000000"
 else
     echo "yabai: borders not installed; run: brew install FelixKratz/formulae/borders" >&2
 fi
