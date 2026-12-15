@@ -102,7 +102,7 @@ else
 fi
 
 if "$routing_ready"; then
-    rule_labels="route-trading route-discord route-work-comms route-obsidian-work route-obsidian-bots route-chrome-2 route-chrome-3 route-chrome-4 route-chrome-5 route-chrome-6 route-chrome-8 route-chrome-10 route-chatgpt route-github-desktop route-opal route-planning route-personal-comms route-screen-sharing"
+    rule_labels="route-trading route-discord route-work-comms route-dev-tools route-obsidian-work route-obsidian-bots route-chatgpt route-github-desktop route-opal route-planning route-personal-comms route-screen-sharing"
 
     # Avoid duplicate rules when the config is reloaded without a daemon restart.
     # route-mail is the old broad rule that also captured detached Mail windows.
@@ -111,30 +111,40 @@ if "$routing_ready"; then
         yabai -m rule --remove "$rule_label" 2>/dev/null || true
     done
 
+    # Clear the entire range on reload, even if some Desktops no longer exist.
+    for chrome_number in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
+        yabai -m rule --remove "route-chrome-$chrome_number" 2>/dev/null || true
+    done
+
     yabai -m rule --add label=route-trading \
         app='^TradingView$' space=trading
     yabai -m rule --add label=route-discord \
         app='^Discord$' space=trading
     yabai -m rule --add label=route-work-comms \
-        app='^(Slack|Morpheus)$' space=work-comms
+        app='^Slack$' space=work-comms
+    yabai -m rule --add label=route-dev-tools \
+        app='^(Morpheus|U3 Code)$' space=coding
     yabai -m rule --add label=route-obsidian-work \
         app='^Obsidian$' title='^.* - work - Obsidian( |$)' space=work-comms
     yabai -m rule --add label=route-obsidian-bots \
         app='^Obsidian$' title='^.* - bots - Obsidian( |$)' space=planning
-    yabai -m rule --add label=route-chrome-2 \
-        app='^Google Chrome$' title='^2($| - )' space=work-comms
-    yabai -m rule --add label=route-chrome-3 \
-        app='^Google Chrome$' title='^3($| - )' space=coding
-    yabai -m rule --add label=route-chrome-4 \
-        app='^Google Chrome$' title='^4($| - )' space=chrome-4
-    yabai -m rule --add label=route-chrome-5 \
-        app='^Google Chrome$' title='^5($| - )' space=chrome-5
-    yabai -m rule --add label=route-chrome-6 \
-        app='^Google Chrome$' title='^6($| - )' space=chrome-6
-    yabai -m rule --add label=route-chrome-8 \
-        app='^Google Chrome$' title='^8($| - )' space=chrome-8
-    yabai -m rule --add label=route-chrome-10 \
-        app='^Google Chrome$' title='^10($| - )' space=chrome-10
+    # Chrome names follow Desktop order, not the profile's app labels.
+    # Fullscreen Spaces have a Yabai index but are not numbered Desktops.
+    chrome_desktops="$(printf '%s\n' "$space_inventory" | jq -r '
+        map(select(."is-native-fullscreen" != true))
+        | sort_by(.index) | .[:15][] | .index
+    ')"
+    chrome_number=1
+    chrome_retry='sleep 2'
+    for chrome_space in $chrome_desktops; do
+        chrome_rule="route-chrome-$chrome_number"
+        if yabai -m rule --add "label=$chrome_rule" \
+            app='^Google Chrome$' "title=^${chrome_number}(\$| - )" "space=$chrome_space"; then
+            rule_labels="$rule_labels $chrome_rule"
+            chrome_retry="$chrome_retry; yabai -m rule --apply $chrome_rule"
+        fi
+        chrome_number=$((chrome_number + 1))
+    done
     yabai -m rule --add label=route-chatgpt \
         app='^ChatGPT$' space=chrome-10
     yabai -m rule --add label=route-github-desktop \
@@ -147,6 +157,19 @@ if "$routing_ready"; then
         app='^(.*WhatsApp|Telegram( Lite)?)$' space=personal-comms
     yabai -m rule --add label=route-screen-sharing \
         app='^Screen Sharing$' space=personal-comms
+
+    yabai -m signal --remove route-obsidian-vaults 2>/dev/null || true
+    yabai -m signal --add label=route-obsidian-vaults \
+        event=window_created app='^Obsidian$' \
+        action='sleep 2; yabai -m rule --apply route-obsidian-work; yabai -m rule --apply route-obsidian-bots'
+    yabai -m signal --remove route-obsidian-activated 2>/dev/null || true
+    yabai -m signal --add label=route-obsidian-activated \
+        event=application_activated app='^Obsidian$' \
+        action='sleep 2; yabai -m rule --apply route-obsidian-work; yabai -m rule --apply route-obsidian-bots'
+    yabai -m signal --remove route-obsidian-focused 2>/dev/null || true
+    yabai -m signal --add label=route-obsidian-focused \
+        event=window_focused app='^Obsidian$' \
+        action='sleep 2; yabai -m rule --apply route-obsidian-work; yabai -m rule --apply route-obsidian-bots'
 
     # Catch windows restored before Yabai finished loading at login. Future
     # windows are handled automatically as they are created.
@@ -163,18 +186,15 @@ if "$routing_ready"; then
         event=window_created app='^Mail$' \
         action='attempt=0; while [ "$attempt" -lt 3 ]; do viewer_ids="$(osascript -e "tell application \"Mail\" to get id of window of every message viewer" 2>/dev/null)"; if printf "%s\n" "$viewer_ids" | tr "," "\n" | grep -Eq "^[[:space:]]*$YABAI_WINDOW_ID[[:space:]]*$"; then yabai -m window "$YABAI_WINDOW_ID" --space mail; exit 0; fi; attempt=$((attempt + 1)); sleep 1; done'
 
-    # Chrome and Obsidian can create a window before restoring its stable name.
-    # Retry only their own rules once after window creation; title changes such
+    # Chrome can create a window before restoring its stable name.
+    # Retry only its own rules once after window creation; title changes such
     # as switching tabs or notes must not reapply unrelated app assignments.
     yabai -m signal --remove route-named-chrome 2>/dev/null || true
-    yabai -m signal --add label=route-named-chrome \
-        event=window_created app='^Google Chrome$' \
-        action='sleep 2; yabai -m rule --apply route-chrome-2; yabai -m rule --apply route-chrome-3; yabai -m rule --apply route-chrome-4; yabai -m rule --apply route-chrome-5; yabai -m rule --apply route-chrome-6; yabai -m rule --apply route-chrome-8; yabai -m rule --apply route-chrome-10'
-
-    yabai -m signal --remove route-obsidian-vaults 2>/dev/null || true
-    yabai -m signal --add label=route-obsidian-vaults \
-        event=window_created app='^Obsidian$' \
-        action='sleep 2; yabai -m rule --apply route-obsidian-work; yabai -m rule --apply route-obsidian-bots'
+    if [ "$chrome_retry" != 'sleep 2' ]; then
+        yabai -m signal --add label=route-named-chrome \
+            event=window_created app='^Google Chrome$' \
+            "action=$chrome_retry"
+    fi
 else
     echo "yabai: one or more configured Spaces could not be found; routing skipped" >&2
 fi

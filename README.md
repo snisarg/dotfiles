@@ -350,6 +350,19 @@ Yabai's LaunchAgent starts it automatically at login. At startup, `.yabairc`
 recreates logical Space labels, registers the shared rules, and applies them
 to windows that macOS restored before Yabai finished loading.
 
+Chrome windows named `1` through `15` go to the corresponding numbered
+Desktops in Yabai's Space order at startup, skipping fullscreen Spaces.
+Rules are only installed for Desktops that exist. If you add or reorder
+Desktops, restart Yabai to refresh the mapping.
+
+Obsidian windows restored on an inactive Desktop can initially lack Yabai
+accessibility references and vault titles. Such windows cannot be routed until
+their Desktop becomes active. Obsidian-only activation and window-focus signals
+retry its vault rules after two seconds: `work` goes to Desktop 2 (`work-comms`)
+and `bots` to `planning`. These retries also restore the configured destinations
+when Obsidian is focused after a manual move; changing notes alone does not
+trigger routing.
+
 ### Adding another laptop
 
 1. Create the desired Spaces and keep automatic Space rearrangement disabled.
