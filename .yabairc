@@ -123,7 +123,7 @@ if "$routing_ready"; then
     yabai -m rule --add label=route-work-comms \
         app='^Slack$' space=work-comms
     yabai -m rule --add label=route-dev-tools \
-        app='^(Morpheus|U3 Code)$' space=coding
+        "app=^(Morpheus|U3 Code${extra_dev_apps:+|$extra_dev_apps})\$" space=coding
     yabai -m rule --add label=route-obsidian-work \
         app='^Obsidian$' title='^.* - work - Obsidian( |$)' space=work-comms
     yabai -m rule --add label=route-obsidian-bots \
@@ -152,7 +152,7 @@ if "$routing_ready"; then
     yabai -m rule --add label=route-opal \
         app='^Opal$' space=mail
     yabai -m rule --add label=route-planning \
-        app='^(Calendar|Sheets|Google Keep|Toggl Track|Linear)$' space=planning
+        "app=^(Calendar|Sheets|Google Keep|Toggl Track|Linear${extra_planning_apps:+|$extra_planning_apps})\$" space=planning
     yabai -m rule --add label=route-personal-comms \
         "app=^(${personal_messaging_apps:-.*WhatsApp|Telegram( Lite)?})\$" \
         "space=${personal_messaging_space:-personal-comms}"

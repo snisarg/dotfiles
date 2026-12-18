@@ -4,6 +4,8 @@
 # Personal laptop Space bindings.
 personal_messaging_apps='Messages|.*WhatsApp|Telegram( Lite)?'
 personal_messaging_space=chrome-8
+extra_dev_apps='UTM|Docker Desktop'
+extra_planning_apps=Keep
 
 bind_profile_spaces() {
     label_space_by_uuid trading 2622AB54-CBD1-4440-A50A-D0ACF8748412 || routing_ready=false
