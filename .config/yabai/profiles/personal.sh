@@ -2,6 +2,9 @@
 # shellcheck disable=SC2034 # routing_ready is consumed by the sourcing .yabairc
 
 # Personal laptop Space bindings.
+personal_messaging_apps='Messages|.*WhatsApp|Telegram( Lite)?'
+personal_messaging_space=chrome-8
+
 bind_profile_spaces() {
     label_space_by_uuid trading 2622AB54-CBD1-4440-A50A-D0ACF8748412 || routing_ready=false
     label_space_by_uuid coding 14DCFF68-C83C-4940-8F97-748EF17B4A7D || routing_ready=false

@@ -154,7 +154,8 @@ if "$routing_ready"; then
     yabai -m rule --add label=route-planning \
         app='^(Calendar|Sheets|Google Keep|Toggl Track|Linear)$' space=planning
     yabai -m rule --add label=route-personal-comms \
-        app='^(.*WhatsApp|Telegram( Lite)?)$' space=personal-comms
+        "app=^(${personal_messaging_apps:-.*WhatsApp|Telegram( Lite)?})\$" \
+        "space=${personal_messaging_space:-personal-comms}"
     yabai -m rule --add label=route-screen-sharing \
         app='^Screen Sharing$' space=personal-comms
 
