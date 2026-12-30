@@ -102,12 +102,12 @@ else
 fi
 
 if "$routing_ready"; then
-    rule_labels="route-trading route-discord route-work-comms route-dev-tools route-obsidian-work route-obsidian-bots route-chatgpt route-github-desktop route-opal route-planning route-personal-comms route-screen-sharing"
+    rule_labels="route-trading route-discord route-dev-tools route-obsidian-bots route-chatgpt route-github-desktop route-opal route-planning route-personal-comms route-screen-sharing"
 
     # Avoid duplicate rules when the config is reloaded without a daemon restart.
     # route-mail is the old broad rule that also captured detached Mail windows.
     # route-coding is retired: PyCharm is no longer routed or geometry-managed.
-    for rule_label in $rule_labels route-mail route-coding; do
+    for rule_label in $rule_labels route-work-comms route-obsidian-work route-t3-code route-muse route-mail route-coding; do
         yabai -m rule --remove "$rule_label" 2>/dev/null || true
     done
 
@@ -120,12 +120,17 @@ if "$routing_ready"; then
         app='^TradingView$' space=trading
     yabai -m rule --add label=route-discord \
         app='^Discord$' space=trading
-    yabai -m rule --add label=route-work-comms \
-        app='^Slack$' space=work-comms
+    obsidian_retry='sleep 2; yabai -m rule --apply route-obsidian-bots'
+    if yabai -m query --spaces --space work-comms >/dev/null 2>&1; then
+        yabai -m rule --add label=route-work-comms \
+            app='^Slack$' space=work-comms
+        yabai -m rule --add label=route-obsidian-work \
+            app='^Obsidian$' title='^.* - work - Obsidian( |$)' space=work-comms
+        rule_labels="$rule_labels route-work-comms route-obsidian-work"
+        obsidian_retry='sleep 2; yabai -m rule --apply route-obsidian-work; yabai -m rule --apply route-obsidian-bots'
+    fi
     yabai -m rule --add label=route-dev-tools \
-        app='^(Morpheus|U3 Code)$' space=coding
-    yabai -m rule --add label=route-obsidian-work \
-        app='^Obsidian$' title='^.* - work - Obsidian( |$)' space=work-comms
+        "app=^(Morpheus|U3 Code${extra_dev_apps:+|$extra_dev_apps})\$" space=coding
     yabai -m rule --add label=route-obsidian-bots \
         app='^Obsidian$' title='^.* - bots - Obsidian( |$)' space=planning
     # Chrome names follow Desktop order, not the profile's app labels.
@@ -148,28 +153,39 @@ if "$routing_ready"; then
     yabai -m rule --add label=route-chatgpt \
         app='^ChatGPT$' space=chrome-10
     yabai -m rule --add label=route-github-desktop \
-        app='^GitHub Desktop$' space=chatgpt
+        app='^GitHub Desktop$' "space=${github_desktop_space:-chatgpt}"
+    if [ -n "${t3_code_space:-}" ]; then
+        yabai -m rule --add label=route-t3-code \
+            app='^T3 Code( \(Beta\))?$' "space=$t3_code_space"
+        rule_labels="$rule_labels route-t3-code"
+    fi
+    if [ -n "${muse_space:-}" ]; then
+        yabai -m rule --add label=route-muse \
+            app='^Muse$' "space=$muse_space"
+        rule_labels="$rule_labels route-muse"
+    fi
     yabai -m rule --add label=route-opal \
         app='^Opal$' space=mail
     yabai -m rule --add label=route-planning \
-        app='^(Calendar|Sheets|Google Keep|Toggl Track|Linear)$' space=planning
+        "app=^(Calendar|Sheets|Google Keep|Toggl Track|Linear${extra_planning_apps:+|$extra_planning_apps})\$" space=planning
     yabai -m rule --add label=route-personal-comms \
-        app='^(.*WhatsApp|Telegram( Lite)?)$' space=personal-comms
+        "app=^(${personal_messaging_apps:-.*WhatsApp|Telegram( Lite)?})\$" \
+        "space=${personal_messaging_space:-personal-comms}"
     yabai -m rule --add label=route-screen-sharing \
         app='^Screen Sharing$' space=personal-comms
 
     yabai -m signal --remove route-obsidian-vaults 2>/dev/null || true
     yabai -m signal --add label=route-obsidian-vaults \
         event=window_created app='^Obsidian$' \
-        action='sleep 2; yabai -m rule --apply route-obsidian-work; yabai -m rule --apply route-obsidian-bots'
+        "action=$obsidian_retry"
     yabai -m signal --remove route-obsidian-activated 2>/dev/null || true
     yabai -m signal --add label=route-obsidian-activated \
         event=application_activated app='^Obsidian$' \
-        action='sleep 2; yabai -m rule --apply route-obsidian-work; yabai -m rule --apply route-obsidian-bots'
+        "action=$obsidian_retry"
     yabai -m signal --remove route-obsidian-focused 2>/dev/null || true
     yabai -m signal --add label=route-obsidian-focused \
         event=window_focused app='^Obsidian$' \
-        action='sleep 2; yabai -m rule --apply route-obsidian-work; yabai -m rule --apply route-obsidian-bots'
+        "action=$obsidian_retry"
 
     # Catch windows restored before Yabai finished loading at login. Future
     # windows are handled automatically as they are created.
