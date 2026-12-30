@@ -11,7 +11,7 @@
   "rules": [
     {
       // One rule file so it appears as a single toggle in the GUI
-      "description": "Tab Layer: hold Tab for Hyper layer. Launch apps: T=Toggl, I=iTerm, K=Keep, F=Sheets, G=ChatGPT, O=Obsidian(work), L=Obsidian(bots), C=Calendar, B=Safari, N=Notion. Navigate: W=↑, A=←, S=↓, D=→ (tab movement).",
+      "description": "Tab Layer: hold Tab for Hyper layer. Launch apps: 3=T3 Code, T=Toggl, I=iTerm, K=Keep, F=Sheets, G=ChatGPT, O=Obsidian(work), L=Obsidian(bots), C=Calendar, B=Safari, N=Notion. Navigate: W=↑, A=←, S=↓, D=→ (tab movement).",
 
       "manipulators": [
 
@@ -36,6 +36,13 @@
           "to_if_alone": [
             { "key_code": "tab" }
           ]
+        },
+
+        {
+          "type": "basic",
+          "from": { "key_code": "3", "modifiers": { "optional": ["any"] } },
+          "conditions": [ { "type": "variable_if", "name": "hyper_layer", "value": 1 } ],
+          "to": [ { "shell_command": "open -a 'T3 Code (Beta)'" } ]
         },
 
         { // Hyper-A ➜ left tab move
