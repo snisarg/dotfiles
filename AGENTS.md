@@ -8,6 +8,13 @@ For any configuration managed by `sync_in.sh` and `sync_out.sh`:
 2. If syncing in leaves the repository unchanged, make the requested changes in this dotfiles repository.
 3. Review the diff, then run `./sync_out.sh <target>` to copy the repository changes to the computer.
 
+## Global agent skills
+
+`skills/` contains the source files. `./sync_out.sh skills` creates per-skill
+links in the harnesses' user directories; there is no live copy to sync in.
+Edit shared skills here, and rerun the installer when adding a new skill. See
+[`skills/README.md`](skills/README.md) for discovery and setup details.
+
 ## Karabiner
 
 Config lives in two places:

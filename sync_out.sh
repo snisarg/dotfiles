@@ -85,9 +85,36 @@ sync_fluidvoice() {
   run cp preferences/FluidVoice/parakeet_custom_vocabulary.json ~/Library/Application\ Support/FluidVoice/parakeet_custom_vocabulary.json
 }
 
+sync_skills() {
+  local source root destination
+  local roots=("$HOME/.agents/skills" "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills")
+
+  for source in "$PWD"/skills/*; do
+    [[ -d $source && ! -L $source && -f $source/SKILL.md ]] || continue
+    for root in "${roots[@]}"; do
+      destination="$root/${source##*/}"
+      if [[ -e $destination || -L $destination ]]; then
+        if [[ ! -L $destination || ! $destination -ef $source ]]; then
+          printf 'Error: refusing to replace %s\n' "$destination" >&2
+          return 1
+        fi
+      fi
+    done
+
+    for root in "${roots[@]}"; do
+      destination="$root/${source##*/}"
+      [[ -L $destination && $destination -ef $source ]] && continue
+      run mkdir -p "$root"
+      run ln -s "$source" "$root/"
+    done
+  done
+  return 0
+}
+
 usage() {
   echo "Usage: $0 [--dry-run|-n] [--profile <name>] <app...>|all"
   echo "Apps: ${APPS[*]}"
+  echo "Explicit-only targets: skills"
   exit 1
 }
 

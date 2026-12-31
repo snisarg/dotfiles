@@ -1,6 +1,14 @@
 # dotfiles
 My dotfiles. 
 
+## Global agent skills
+
+Keep reusable skills in [`skills/`](skills/README.md). Run `./sync_out.sh skills`
+from the primary dotfiles checkout on each machine or T3 execution environment.
+This links each skill into the harnesses' user directories without replacing any
+existing skills. There is no `sync_in` step: the links point to the files in this
+repo. The target is opt-in and doesn't run as part of `all`.
+
 ## Yabai
 
 Yabai is configured as a floating window router: it sends applications and
