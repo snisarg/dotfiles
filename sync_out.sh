@@ -86,11 +86,25 @@ sync_fluidvoice() {
 }
 
 sync_skills() {
+  if [[ -f .git ]]; then
+    echo "Error: run sync_out.sh skills from the primary checkout, not a linked worktree" >&2
+    return 1
+  fi
+
   local source root destination
-  local roots=("$HOME/.agents/skills" "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills")
+  local claude_dir="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+  local roots=("$HOME/.agents/skills" "${claude_dir%/}/skills")
+  local sources=()
 
   for source in "$PWD"/skills/*; do
     [[ -d $source && ! -L $source && -f $source/SKILL.md ]] || continue
+    sources+=("$source")
+  done
+
+  [[ ${#sources[@]} -gt 0 ]] || return 0
+
+  # Preflight all skills and roots before creating any links.
+  for source in "${sources[@]}"; do
     for root in "${roots[@]}"; do
       destination="$root/${source##*/}"
       if [[ -e $destination || -L $destination ]]; then
@@ -100,12 +114,14 @@ sync_skills() {
         fi
       fi
     done
+  done
 
+  for source in "${sources[@]}"; do
     for root in "${roots[@]}"; do
       destination="$root/${source##*/}"
       [[ -L $destination && $destination -ef $source ]] && continue
       run mkdir -p "$root"
-      run ln -s "$source" "$root/"
+      run ln -s "$source" "$destination"
     done
   done
   return 0

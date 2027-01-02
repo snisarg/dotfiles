@@ -28,17 +28,21 @@ branch, and archiving a thread are separate actions.
 3. Require both checkouts to be clean, including untracked files, and free of
    in-progress Git operations. Stop on dirty state; don't stash, discard, or
    commit unrelated changes. Record the exact source branch, absolute worktree
-   path, and source HEAD SHA. Inspect the commits and diff against the target
-   and verify the change and relevant checks before merging. If work remains
-   uncommitted or required checks have failed, stop rather than stamping it.
+   path, and source HEAD SHA, along with the target branch, absolute target
+   checkout path, and target HEAD SHA. Inspect the commits and diff against the
+   target and verify the change and relevant checks before merging. If work
+   remains uncommitted or required checks have failed, stop rather than stamping
+   it.
 
 ## Land the recorded commit
 
-Use `git -C "$target_path" merge --ff-only "$source_sha"`. If the SHA is
-already an ancestor of the target, no merge is needed. If the histories have
-both advanced, check with `git merge-tree --write-tree "$target_sha" "$source_sha"`
+First check `git -C "$target_path" merge-base --is-ancestor "$source_sha" "$target_sha"`;
+if the SHA is already an ancestor of the target, no merge is needed. Otherwise
+try `git -C "$target_path" merge --ff-only "$source_sha"`. If the histories have
+both advanced, check with
+`git -C "$target_path" merge-tree --write-tree "$target_sha" "$source_sha"`
 first. For a clean result, make a normal merge with
-`git -C "$target_path" merge --no-ff --no-edit "$source_sha"`. If the preflight
+`git -C "$target_path" merge --no-ff -m "Merge branch '$source_branch'" "$source_sha"`. If the preflight
 conflicts or is unavailable, stop and report; don't guess at resolutions. Stop
 on any merge error and leave the source intact. Before removing anything,
 verify `git merge-base --is-ancestor "$source_sha" "refs/heads/$target"` in the
